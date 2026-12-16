@@ -1,14 +1,26 @@
 <resources>
     <string name="app_name">QuizappBM</string>
     <string name="titleStarWars">Star Wars Quiz</string>
-    <string name="Q1">Luke Skywalker is Darth Vader\'s son</string>
+    <string name="q1_prompt">Luke Skywalker is Darth Vader\'s son.</string>
     <string name="Right">TRUE</string>
     <string name="Wrong">False</string>
     <string name="Nextq">Next Question</string>
-    <string name="Q2">Chewbacca is a Wookiee<string name="Q3">Yoda\'s lightsaber color in Episode II is red.</string>
-    <string name="questionNum">Question 1 of 10</string>
-    <string name="Q4">Han Solo was frozen in Carbonite</string>
-    <string name="Q5">Princess Leia is Luke Skywalker\'s sister</string>
-    <string name="Q6">R2-D2 is a protocol droid</string>
-    <string name="Q7"></string>
+
+
+    <string name="q2_prompt">Chewbacca is a Wookiee.</string>
+    <string name="q3_prompt">Yoda\'s lightsaber color in Episode II is red.</string>
+    <string name="q4_prompt">Han Solo was frozen in Carbonite.</string>
+    <string name="q5_prompt">The Death Star was destroyed by Boba Fett.</string>
+    <string name="q6_prompt">Princess Leia is Luke Skywalker\'s sister.</string>
+    <string name="q7_prompt">Darth Maul has a double-bladed lightsaber.</string>
+    <string name="q8_prompt">Mace Windu wields a purple lightsaber.</string>
+    <string name="q9_prompt">Stormtroopers always have perfect aim.</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">User Login</string>
+    <string name="login_subtitle">Enter your credentials</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">LOG IN</string>
+    <string name="leaderboard_title">Leaderboard</string>
 </resources>

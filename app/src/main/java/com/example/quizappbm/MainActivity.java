@@ -20,76 +20,88 @@ public class MainActivity extends AppCompatActivity {
     Button nextButton,trueButton,falseButton;
     int score;
     int questionNum;
+    Question currentq;
+    Question[] questions;
 
-
-      Question[] questions;
-
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        // 2. Initalize vars and inflate our UI (user interface) elements
-       questionNumber = findViewById(R.id.questionNumber);
-        questionText =findViewById(R.id.questionText);
+
+        // 2. Initialize UI elements
+        questionNumber = findViewById(R.id.questionNumber);
+        questionText = findViewById(R.id.questionText);
         nextButton = findViewById(R.id.nextButton);
-        trueButton=findViewById(R.id. trueButton);
-        falseButton=findViewById(R.id.falseButton);
-        score= 1;
-        questionNum= 0;
+        trueButton = findViewById(R.id.trueButton);
+        falseButton = findViewById(R.id.falseButton);
 
+        score = 0;
+        questionNum = 0;
 
-                questions = new Question[] {
-                new Question("Luke Skywalker is Darth Vader's son.", true),
-                new Question("Chewbacca is a Wookiee.", true),
-                new Question("Yoda's lightsaber color in Episode II is red.", false),
-                new Question("Han Solo was frozen in Carbonite.", true),
-                new Question("The Death Star was destroyed by Boba Fett.", false),
-                new Question("Princess Leia is Luke Skywalker's sister.", true),
-                new Question("R2-D2 is a protocol droid.", false),
-                new Question("Darth Maul has a double-bladed lightsaber.", true),
-                new Question("Mace Windu wields a purple lightsaber.", true),
-                new Question("Stormtroopers always have perfect aim.", false)
+        // 3. Initialize questions array using strings.xml prompts
+        questions = new Question[]{
+                new Question(getString(R.string.q1_prompt), true),
+                new Question(getString(R.string.q2_prompt), true),
+                new Question(getString(R.string.q3_prompt), false),
+                new Question(getString(R.string.q4_prompt), true),
+                new Question(getString(R.string.q5_prompt), false),
+                new Question(getString(R.string.q6_prompt), true),
+                new Question(getString(R.string.q7_prompt), true),
+                new Question(getString(R.string.q8_prompt), true),
+                new Question(getString(R.string.q9_prompt), false)
         };
 
-        // 3. Do whatever needs to be done
+        // Display the initial question
+        updateQuestion();
+
+        // Handle True button click
         trueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                score += 1;
-                String text= "Correct!";
-                int duration = Toast.LENGTH_SHORT;
-                Toast correct =Toast.makeText(MainActivity.this,text,duration);
-                correct.show();
+                checkAnswer(true);
             }
         });
 
+        // Handle False button click
         falseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String text= "Wrong!";
-                int duration = Toast.LENGTH_SHORT;
-                Toast wrong =Toast.makeText(MainActivity.this,text,duration);
-                wrong.show();
+                checkAnswer(false);
             }
         });
+
+        // Handle Next button click
         nextButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if ( questionNum > questions.length - 9) {
-                    questionNum++;
+                questionNum++;
+                if (questionNum < questions.length) {
+                    updateQuestion();
                 } else {
-                    Intent intent = new Intent(
-                            MainActivity.this, ScoreActivity.class
-                    );
+                    Intent intent = new Intent(MainActivity.this, ScoreActivity.class);
                     intent.putExtra("Score", score);
                     startActivity(intent);
+                    finish();
                 }
             }
         });
+    }
 
 
+    private void updateQuestion() {
+        currentq = questions[questionNum];
+        questionText.setText(currentq.getText());
+        questionNumber.setText("Question " + (questionNum + 1) + " of " + questions.length);
+    }
 
 
-
-
+    private void checkAnswer(boolean userSelection) {
+        boolean correctAnswer = currentq.getcorrectAnswer();
+        if (userSelection == correctAnswer) {
+            score++;
+            Toast.makeText(MainActivity.this, "Correct!", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(MainActivity.this, "Wrong!", Toast.LENGTH_SHORT).show();
+        }
     }
 }
