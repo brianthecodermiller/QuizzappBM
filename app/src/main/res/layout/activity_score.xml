@@ -1,24 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:layout_width="match_parent"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/questionScore"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Score 0/10"
-        android:textSize="30sp" />
+        android:layout_marginBottom="30dp"
+        android:text="Score 0/9"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/viewLeaderboardBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="15dp"
+        android:text="View Leaderboard"
+        android:textSize="18sp" />
 
     <Button
         android:id="@+id/EmailBtn"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="send score to email"
-        android:textSize="20sp"/>
-
+        android:textSize="18sp" />
 
 </LinearLayout>

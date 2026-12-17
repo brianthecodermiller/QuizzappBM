@@ -2,8 +2,8 @@ package com.example.quizappbm;
 
 
 public class Question {
-    private String text;
-    private boolean answer;
+    public String text;
+    public boolean answer;
 
     public Question(String text, boolean answer) {
         this.text = text;

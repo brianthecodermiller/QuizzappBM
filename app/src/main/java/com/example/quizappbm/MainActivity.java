@@ -7,26 +7,27 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     // 1. Declare our variables
-    TextView questionNumber,questionText;
-    Button nextButton,trueButton,falseButton;
+    TextView questionNumber, questionText;
+    Button nextButton, trueButton, falseButton;
     int score;
     int questionNum;
     Question currentq;
     Question[] questions;
+    String username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        username = getIntent().getStringExtra("USERNAME");
+        if (username == null || username.isEmpty()) {
+            username = "Anonymous";
+        }
 
         // 2. Initialize UI elements
         questionNumber = findViewById(R.id.questionNumber);
@@ -80,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     Intent intent = new Intent(MainActivity.this, ScoreActivity.class);
                     intent.putExtra("Score", score);
+                    intent.putExtra("USERNAME", username);
                     startActivity(intent);
                     finish();
                 }
@@ -87,13 +89,11 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-
     private void updateQuestion() {
         currentq = questions[questionNum];
         questionText.setText(currentq.getText());
         questionNumber.setText("Question " + (questionNum + 1) + " of " + questions.length);
     }
-
 
     private void checkAnswer(boolean userSelection) {
         boolean correctAnswer = currentq.getcorrectAnswer();
